@@ -8,43 +8,543 @@
 
 function PridetiIgudi() {
 
-const igudziai = [
-  {Pavadinimas: "Vairuotojo pazymejimas", Busena: "Planuojama", XP: 25},
-  {Pavadinimas: "Doktoranturos studijos", Busena: "Planuojama", XP: 15},
-  {Pavadinimas: "HTML", Busena: "Mokomasi", XP: 5},
-  {Pavadinimas: "CSS", Busena: "Mokomasi", XP: 45},
-  {Pavadinimas: "Matematine analize", Busena: "Mokomasi", XP: 35},
-  {Pavadinimas: "VBE", Busena: "Atlikta", XP: 60},
-  {Pavadinimas: "Programavimas C", Busena: "Atlikta", XP: 60}
-]
-
-  const l = igudziai.length - 1;
-  for (let i = 0; i < l; i++) {
+  const igudziai = [
+    {Pavadinimas: "VAIRUOTOJO PAŽYMĖJIMAS", Busena: "Planuojama", XP: 25},
+    {Pavadinimas: "DOKTORANTŪROS STUDIJOS", Busena: "Planuojama", XP: 15},
+    {Pavadinimas: "HTML", Busena: "Mokomasi", XP: 5},
+    {Pavadinimas: "CSS", Busena: "Mokomasi", XP: 45},
+    {Pavadinimas: "MATEMATINĖ ANALIZĖ", Busena: "Mokomasi", XP: 35},
+    {Pavadinimas: "VBE", Busena: "Atlikta", XP: 60},
+    {Pavadinimas: "PROGRAMAVIMAS C", Busena: "Atlikta", XP: 60}
+  ]
+  let BendrasXP = 0;
+  let BendrasXPtext = document.getElementById('bendrasXPtext');
+  let BXP = document.createElement('h2');
+  BXP.id = 'XPskaicius';
+  BXP.innerHTML = '120';
+  BendrasXPtext.appendChild(BXP);
+  let DefaultLygis = 2;
+  let DefaultRangas = 'Praktikantas';
+  let DefaultLygisText = document.createElement('h2');
+  DefaultLygisText.innerHTML = DefaultLygis;
+  DefaultLygisText.id = 'XPskaicius';
+  document.getElementById('bendrasXPtext1').appendChild(DefaultLygisText);
+  let DefaultRangasText = document.createElement('h2');
+  DefaultRangasText.innerHTML = DefaultRangas;
+  DefaultRangasText.id = 'XPskaicius';
+  document.getElementById('bendrasXPtext2').appendChild(DefaultRangasText);
+  for (let i = 0; i < igudziai.length; i++) {
     let igudis = igudziai[i];
     if (igudis.Busena === 'Planuojama') {
       let planai = document.getElementById('planned');
-      let planas = document.createElement('p');
-      planas.innerHTML = igudis.XP;
-	    planas.id = 'planas';
+      let planas = document.createElement('div');
+      let planasXP = document.createElement('p');
+      let PlanoPavadinimas = document.createElement('h3');
+      PlanoPavadinimas.id = 'PlanoPavadinimas';
+      let pasirinkimas1 = document.createElement('button');
+      let pasirinkimas2 = document.createElement('button');
+      let pasirinkimas3 = document.createElement('button');
+      pasirinkimas1.id = 'pasirinkimoMygtukasP';
+      pasirinkimas2.id = 'pasirinkimoMygtukasP';
+      pasirinkimas3.id = 'pasirinkimoMygtukasP';
+      pasirinkimas3.addEventListener("click", (event) => {
+        let pasiekimai = document.getElementById('done');
+        let pasiekimas = document.createElement('div');
+        let pasiekimasXP = document.createElement('p');
+		    let PasiekimoPavadinimas = document.createElement('h6');
+        PasiekimoPavadinimas.id = 'PlanoPavadinimas';
+        let pasirinkimas1 = document.createElement('button');
+        let pasirinkimas2 = document.createElement('button');
+        let pasirinkimas3 = document.createElement('button');
+        pasirinkimas1.innerHTML = 'Planuojama';
+        pasirinkimas2.innerHTML = 'Mokomasi';
+        pasirinkimas3.innerHTML = 'Atlikta';
+        pasirinkimas1.id = 'pasirinkimoMygtukasP';
+        pasirinkimas2.id = 'pasirinkimoMygtukasP';
+        pasirinkimas3.id = 'pasirinkimoMygtukasP';
+        pasiekimas.id = 'pasiekimas';
+        PasiekimoPavadinimas.innerHTML = igudis.Pavadinimas;
+        pasiekimasXP.innerHTML =  'XP: ' + igudis.XP;
+        pasiekimasXP.id = 'dalykasXP';
+        pasiekimai.appendChild(pasiekimas);
+        pasiekimas.appendChild(PasiekimoPavadinimas);
+        PasiekimoPavadinimas.appendChild(pasiekimasXP);
+        let Mygtukai = document.createElement('div');
+        pasiekimasXP.appendChild(Mygtukai)
+        Mygtukai.appendChild(pasirinkimas1);
+        Mygtukai.appendChild(pasirinkimas2);
+        Mygtukai.appendChild(pasirinkimas3);
+        planas.remove();
+        let igudisXP = igudis.XP;
+        BendrasXP += igudisXP;
+        let BendrasXPtext = document.getElementById('bendrasXPtext');
+        // let BXP = document.createElement('h2');
+        BXP.innerHTML = BendrasXP;
+        BXP.id = 'XPskaicius';
+        BendrasXPtext.appendChild(BXP);
+        if (BendrasXP < 50) {
+          let DefaultLygis = 1;
+          let DefaultRangas = 'Pradedantysis';
+          // let RangoTekstas = document.createElement('h2');
+          DefaultRangasText.innerHTML = DefaultRangas;
+          DefaultRangasText.id = 'XPskaicius';
+          // let LygioTekstas = document.createElement('h2');
+          DefaultLygisText.innerHTML = DefaultLygis;
+          DefaultLygisText.id = 'XPskaicius';
+          document.getElementById('bendrasXPtext1').appendChild(DefaultLygisText);
+          document.getElementById('bendrasXPtext2').appendChild(DefaultRangasText);
+          let procentas = (BendrasXP / 50) * 1350;
+          let procentasString = procentas.toString() + 'px';
+          document.getElementById('termometras2').style.width = procentasString;
+        } else if (BendrasXP >= 50 && BendrasXP < 150) {
+          let DefaultLygis = 2;
+          let DefaultRangas = 'Praktikantas';
+          // let RangoTekstas = document.createElement('h2');
+          DefaultRangasText.innerHTML = DefaultRangas;
+          DefaultRangasText.id = 'XPskaicius';
+          // let LygioTekstas = document.createElement('h2');
+          DefaultLygisText.innerHTML = DefaultLygis;
+          DefaultLygisText.id = 'XPskaicius';
+          document.getElementById('bendrasXPtext1').appendChild(DefaultLygisText);
+          document.getElementById('bendrasXPtext2').appendChild(DefaultRangasText);
+          let procentas = ((BendrasXP - 50) / (150 - 50)) * 1350;
+          let procentasString = procentas.toString() + 'px';
+          document.getElementById('termometras2').style.width = procentasString;
+        } else if (BendrasXP >= 150 && BendrasXP < 300) {
+          let DefaultLygis = 3;
+          let DefaultRangas = 'Specialistas';
+          // let RangoTekstas = document.createElement('h2');
+          DefaultRangasText.innerHTML = DefaultRangas;
+          DefaultRangasText.id = 'XPskaicius';
+          // let LygioTekstas = document.createElement('h2');
+          DefaultLygisText.innerHTML = DefaultLygis;
+          DefaultLygisText.id = 'XPskaicius';
+          document.getElementById('bendrasXPtext1').appendChild(DefaultLygisText);
+          document.getElementById('bendrasXPtext2').appendChild(DefaultRangasText);
+          let procentas = ((BendrasXP - 150) / (300 - 150)) * 1350;
+          let procentasString = procentas.toString() + 'px';
+          document.getElementById('termometras2').style.width = procentasString;
+        } else {
+          let DefaultLygis = 4;
+          let DefaultRangas = 'Profesionalas';
+          // let RangoTekstas = document.createElement('h2');
+          DefaultRangasText.innerHTML = DefaultRangas;
+          DefaultRangasText.id = 'XPskaicius';
+          // let LygioTekstas = document.createElement('h2');
+          DefaultLygisText.innerHTML = DefaultLygis;
+          DefaultLygisText.id = 'XPskaicius';
+          document.getElementById('bendrasXPtext1').appendChild(DefaultLygisText);
+          document.getElementById('bendrasXPtext2').appendChild(DefaultRangasText);
+          let procentas = 100;
+          document.getElementById('termometras2').style.width = '1350px';
+        }
+      });
+      pasirinkimas2.addEventListener("click", (event) => {
+        let dalykai = document.getElementById('learning');
+        let dalykas = document.createElement('div')
+        let dalykasXP = document.createElement('p');
+        let DalykoPavadinimas = document.createElement('h6');
+        DalykoPavadinimas.id = 'PlanoPavadinimas';
+        let pasirinkimas1 = document.createElement('button');
+        let pasirinkimas2 = document.createElement('button');
+        let pasirinkimas3 = document.createElement('button');
+        pasirinkimas1.innerHTML = 'Planuojama';
+        pasirinkimas2.innerHTML = 'Mokomasi';
+        pasirinkimas3.innerHTML = 'Atlikta';
+        pasirinkimas1.id = 'pasirinkimoMygtukasP';
+        pasirinkimas2.id = 'pasirinkimoMygtukasP';
+        pasirinkimas3.id = 'pasirinkimoMygtukasP';
+        dalykas.id = 'dalykas';
+        DalykoPavadinimas.innerHTML = igudis.Pavadinimas;
+        dalykasXP.innerHTML = 'XP: ' + igudis.XP;
+        dalykasXP.id = 'dalykasXP';
+        dalykai.appendChild(dalykas);
+        dalykas.appendChild(DalykoPavadinimas);
+        DalykoPavadinimas.appendChild(dalykasXP);
+        let Mygtukai = document.createElement('div');
+        dalykasXP.appendChild(Mygtukai)
+        Mygtukai.appendChild(pasirinkimas1);
+        Mygtukai.appendChild(pasirinkimas2);
+        Mygtukai.appendChild(pasirinkimas3);
+        planas.remove();
+      });
+      pasirinkimas1.innerHTML = 'Planuojama';
+      pasirinkimas2.innerHTML = 'Mokomasi';
+      pasirinkimas3.innerHTML = 'Atlikta';
+      planas.id = 'planas';
+      PlanoPavadinimas.innerHTML = igudis.Pavadinimas;
+      planasXP.innerHTML = 'XP: ' + igudis.XP;
+	    planasXP.id = 'planasXP';
       planai.appendChild(planas);
-    }
-    
-    if (igudis.Busena === 'Mokomasi') {
+      planas.appendChild(PlanoPavadinimas);
+      PlanoPavadinimas.appendChild(planasXP);
+      let Mygtukai = document.createElement('div');
+      planasXP.appendChild(Mygtukai)
+      Mygtukai.appendChild(pasirinkimas1);
+      Mygtukai.appendChild(pasirinkimas2);
+      Mygtukai.appendChild(pasirinkimas3);
+    } else if (igudis.Busena === 'Mokomasi') {
       let dalykai = document.getElementById('learning');
-      let dalykas = document.createElement('p');
-      dalykas.innerHTML = igudis.XP;
-	    dalykas.id = 'dalykas';
+      let dalykas = document.createElement('div')
+      let dalykasXP = document.createElement('p');
+      let DalykoPavadinimas = document.createElement('h6');
+      DalykoPavadinimas.id = 'PlanoPavadinimas';
+      let pasirinkimas1 = document.createElement('button');
+      let pasirinkimas2 = document.createElement('button');
+      let pasirinkimas3 = document.createElement('button');
+      pasirinkimas1.id = 'pasirinkimoMygtukasP';
+      pasirinkimas2.id = 'pasirinkimoMygtukasP';
+      pasirinkimas3.id = 'pasirinkimoMygtukasP';
+      pasirinkimas1.addEventListener("click", (event) => {
+        let planai = document.getElementById('planned');
+        let planas = document.createElement('div');
+        let planasXP = document.createElement('p');
+        let PlanoPavadinimas = document.createElement('h6');
+        PlanoPavadinimas.id = 'PlanoPavadinimas';
+        let pasirinkimas1 = document.createElement('button');
+        let pasirinkimas2 = document.createElement('button');
+        let pasirinkimas3 = document.createElement('button');
+        pasirinkimas1.innerHTML = 'Planuojama';
+        pasirinkimas2.innerHTML = 'Mokomasi';
+        pasirinkimas3.innerHTML = 'Atlikta';
+        pasirinkimas1.id = 'pasirinkimoMygtukasP';
+        pasirinkimas2.id = 'pasirinkimoMygtukasP';
+        pasirinkimas3.id = 'pasirinkimoMygtukasP';
+        planas.id = 'planas';
+        PlanoPavadinimas.innerHTML = igudis.Pavadinimas;
+        planasXP.innerHTML = 'XP: ' + igudis.XP;
+        planasXP.id = 'planasXP';
+        planai.appendChild(planas); 
+        planas.appendChild(PlanoPavadinimas);
+        PlanoPavadinimas.appendChild(planasXP);
+        let Mygtukai = document.createElement('div');
+        planasXP.appendChild(Mygtukai)
+        Mygtukai.appendChild(pasirinkimas1);
+        Mygtukai.appendChild(pasirinkimas2);
+        Mygtukai.appendChild(pasirinkimas3);
+        dalykas.remove();
+      });
+      pasirinkimas3.addEventListener("click", (event) => {
+        let pasiekimai = document.getElementById('done');
+        let pasiekimas = document.createElement('div');
+        let pasiekimasXP = document.createElement('p');
+        let PasiekimoPavadinimas = document.createElement('h6');
+        PasiekimoPavadinimas.id = 'PlanoPavadinimas';  
+        let pasirinkimas1 = document.createElement('button');
+        let pasirinkimas2 = document.createElement('button');
+        let pasirinkimas3 = document.createElement('button');
+        pasirinkimas1.innerHTML = 'Planuojama';
+        pasirinkimas2.innerHTML = 'Mokomasi';
+        pasirinkimas3.innerHTML = 'Atlikta';
+        pasirinkimas1.id = 'pasirinkimoMygtukasP';
+        pasirinkimas2.id = 'pasirinkimoMygtukasP';
+        pasirinkimas3.id = 'pasirinkimoMygtukasP';
+        pasiekimas.id = 'pasiekimas';
+        PasiekimoPavadinimas.innerHTML = igudis.Pavadinimas;
+        pasiekimasXP.innerHTML = 'XP: ' + igudis.XP;
+        pasiekimasXP.id = 'pasiekimasXP';
+        pasiekimai.appendChild(pasiekimas);
+        pasiekimas.appendChild(PasiekimoPavadinimas);
+        PasiekimoPavadinimas.appendChild(pasiekimasXP);
+        let Mygtukai = document.createElement('div');
+        pasiekimasXP.appendChild(Mygtukai)
+        Mygtukai.appendChild(pasirinkimas1);
+        Mygtukai.appendChild(pasirinkimas2);
+        Mygtukai.appendChild(pasirinkimas3);
+        dalykas.remove();
+        let igudisXP = igudis.XP;
+        BendrasXP += igudisXP;
+        let BendrasXPtext = document.getElementById('bendrasXPtext');
+        // let BXP = document.createElement('h2');
+        BXP.innerHTML = BendrasXP;
+        BXP.id = 'XPskaicius';
+        BendrasXPtext.appendChild(BXP);
+        if (BendrasXP < 50) {
+          let DefaultLygis = 1;
+          let DefaultRangas = 'Pradedantysis';
+          // let RangoTekstas = document.createElement('h2');
+          DefaultRangasText.innerHTML = DefaultRangas;
+          DefaultRangasText.id = 'XPskaicius';
+          // let LygioTekstas = document.createElement('h2');
+          DefaultLygisText.innerHTML = DefaultLygis;
+          DefaultLygisText.id = 'XPskaicius';
+          document.getElementById('bendrasXPtext1').appendChild(DefaultLygisText);
+          document.getElementById('bendrasXPtext2').appendChild(DefaultRangasText);
+          let procentas = (BendrasXP / 50) * 1350;
+          let procentasString = procentas.toString() + 'px';
+          document.getElementById('termometras2').style.width = procentasString;
+        } else if (BendrasXP >= 50 && BendrasXP < 150) {
+          let DefaultLygis = 2;
+          let DefaultRangas = 'Praktikantas';
+          // let RangoTekstas = document.createElement('h2');
+          DefaultRangasText.innerHTML = DefaultRangas;
+          DefaultRangasText.id = 'XPskaicius';
+          // let LygioTekstas = document.createElement('h2');
+          DefaultLygisText.innerHTML = DefaultLygis;
+          DefaultLygisText.id = 'XPskaicius';
+          document.getElementById('bendrasXPtext1').appendChild(DefaultLygisText);
+          document.getElementById('bendrasXPtext2').appendChild(DefaultRangasText);
+          let procentas = ((BendrasXP - 50) / (150 - 50)) * 1350;
+          let procentasString = procentas.toString() + 'px';
+          document.getElementById('termometras2').style.width = procentasString;
+        } else if (BendrasXP >= 150 && BendrasXP < 300) {
+          let DefaultLygis = 3;
+          let DefaultRangas = 'Specialistas';
+          // let RangoTekstas = document.createElement('h2');
+          DefaultRangasText.innerHTML = DefaultRangas;
+          DefaultRangasText.id = 'XPskaicius';
+          // let LygioTekstas = document.createElement('h2');
+          DefaultLygisText.innerHTML = DefaultLygis;
+          DefaultLygisText.id = 'XPskaicius';
+          document.getElementById('bendrasXPtext1').appendChild(DefaultLygisText);
+          document.getElementById('bendrasXPtext2').appendChild(DefaultRangasText);
+          let procentas = ((BendrasXP - 150) / (300 - 150)) * 1350;
+          let procentasString = procentas.toString() + 'px';
+          document.getElementById('termometras2').style.width = procentasString;
+        } else {
+          let DefaultLygis = 4;
+          let DefaultRangas = 'Profesionalas';
+          // let RangoTekstas = document.createElement('h2');
+          DefaultRangasText.innerHTML = DefaultRangas;
+          DefaultRangasText.id = 'XPskaicius';
+          // let LygioTekstas = document.createElement('h2');
+          DefaultLygisText.innerHTML = DefaultLygis;
+          DefaultLygisText.id = 'XPskaicius';
+          document.getElementById('bendrasXPtext1').appendChild(DefaultLygisText);
+          document.getElementById('bendrasXPtext2').appendChild(DefaultRangasText);
+          let procentas = 100;
+          document.getElementById('termometras2').style.width = '1350px';
+        }
+      });
+      pasirinkimas1.innerHTML = 'Planuojama';
+      pasirinkimas2.innerHTML = 'Mokomasi';
+      pasirinkimas3.innerHTML = 'Atlikta';
+      dalykas.id = 'dalykas';
+      DalykoPavadinimas.innerHTML = igudis.Pavadinimas;
+      dalykasXP.innerHTML = 'XP: ' + igudis.XP;
+	    dalykasXP.id = 'dalykasXP';
       dalykai.appendChild(dalykas);
-    }
-    
-    if (igudis.Busena === 'Atlikta') {
+      dalykas.appendChild(DalykoPavadinimas);
+      DalykoPavadinimas.appendChild(dalykasXP);
+      let Mygtukai = document.createElement('div');
+      dalykasXP.appendChild(Mygtukai)
+      Mygtukai.appendChild(pasirinkimas1);
+      Mygtukai.appendChild(pasirinkimas2);
+      Mygtukai.appendChild(pasirinkimas3);
+    } else {
+      let igudisXP = igudis.XP;
+      BendrasXP += igudisXP;
       let pasiekimai = document.getElementById('done');
-      let pasiekimas = document.createElement('p');
-      pasiekimas.innerHTML = igudis.XP;
-	    pasiekimas.id = 'pasiekimas';
+      let pasiekimas = document.createElement('div');
+      let pasiekimasXP = document.createElement('p');
+      let PasiekimoPavadinimas = document.createElement('h6');
+      PasiekimoPavadinimas.id = 'PlanoPavadinimas';
+      let pasirinkimas1 = document.createElement('button');
+      let pasirinkimas2 = document.createElement('button');
+      let pasirinkimas3 = document.createElement('button');
+      pasirinkimas1.id = 'pasirinkimoMygtukasP';
+      pasirinkimas2.id = 'pasirinkimoMygtukasP';
+      pasirinkimas3.id = 'pasirinkimoMygtukasP';
+      pasirinkimas1.addEventListener("click", (event) => {
+        let planai = document.getElementById('planned');
+        let planas = document.createElement('div');
+        let planasXP = document.createElement('p');
+        let PlanoPavadinimas = document.createElement('h6');
+        PlanoPavadinimas.id = 'PlanoPavadinimas';
+        let pasirinkimas1 = document.createElement('button');
+        let pasirinkimas2 = document.createElement('button');
+        let pasirinkimas3 = document.createElement('button');
+        pasirinkimas1.innerHTML = 'Planuojama';
+        pasirinkimas2.innerHTML = 'Mokomasi';
+        pasirinkimas3.innerHTML = 'Atlikta';
+        pasirinkimas1.id = 'pasirinkimoMygtukasP';
+        pasirinkimas2.id = 'pasirinkimoMygtukasP';
+        pasirinkimas3.id = 'pasirinkimoMygtukasP';
+        planas.id = 'planas';
+        PlanoPavadinimas.innerHTML = igudis.Pavadinimas;
+        planasXP.innerHTML = 'XP: ' + igudis.XP;
+        planasXP.id = 'planasXP';
+        planai.appendChild(planas);
+        planas.appendChild(PlanoPavadinimas);
+        PlanoPavadinimas.appendChild(planasXP);
+        let Mygtukai = document.createElement('div');
+        planasXP.appendChild(Mygtukai)
+        Mygtukai.appendChild(pasirinkimas1);
+        Mygtukai.appendChild(pasirinkimas2);
+        Mygtukai.appendChild(pasirinkimas3);
+        pasiekimas.remove();
+        BendrasXP -= igudisXP;
+        let BendrasXPtext = document.getElementById('bendrasXPtext');
+        // let BXP = document.createElement('h2');
+        BXP.innerHTML = BendrasXP;
+        BXP.id = 'XPskaicius';
+        BendrasXPtext.appendChild(BXP);
+        if (BendrasXP < 50) {
+          let DefaultLygis = 1;
+          let DefaultRangas = 'Pradedantysis';
+          // let RangoTekstas = document.createElement('h2');
+          DefaultRangasText.innerHTML = DefaultRangas;
+          DefaultRangasText.id = 'XPskaicius';
+          // let LygioTekstas = document.createElement('h2');
+          DefaultLygisText.innerHTML = DefaultLygis;
+          DefaultLygisText.id = 'XPskaicius';
+          document.getElementById('bendrasXPtext1').appendChild(DefaultLygisText);
+          document.getElementById('bendrasXPtext2').appendChild(DefaultRangasText);
+          let procentas = (BendrasXP / 50) * 1350;
+          let procentasString = procentas.toString() + 'px';
+          document.getElementById('termometras2').style.width = procentasString;
+        } else if (BendrasXP >= 50 && BendrasXP < 150) {
+          let DefaultLygis = 2;
+          let DefaultRangas = 'Praktikantas';
+          // let RangoTekstas = document.createElement('h2');
+          DefaultRangasText.innerHTML = DefaultRangas;
+          DefaultRangasText.id = 'XPskaicius';
+          // let LygioTekstas = document.createElement('h2');
+          DefaultLygisText.innerHTML = DefaultLygis;
+          DefaultLygisText.id = 'XPskaicius';
+          document.getElementById('bendrasXPtext1').appendChild(DefaultLygisText);
+          document.getElementById('bendrasXPtext2').appendChild(DefaultRangasText);
+          let procentas = ((BendrasXP - 50) / (150 - 50)) * 1350;
+          let procentasString = procentas.toString() + 'px';
+          document.getElementById('termometras2').style.width = procentasString;
+        } else if (BendrasXP >= 150 && BendrasXP < 300) {
+          let DefaultLygis = 3;
+          let DefaultRangas = 'Specialistas';
+          // let RangoTekstas = document.createElement('h2');
+          DefaultRangasText.innerHTML = DefaultRangas;
+          DefaultRangasText.id = 'XPskaicius';
+          // let LygioTekstas = document.createElement('h2');
+          DefaultLygisText.innerHTML = DefaultLygis;
+          DefaultLygisText.id = 'XPskaicius';
+          document.getElementById('bendrasXPtext1').appendChild(DefaultLygisText);
+          document.getElementById('bendrasXPtext2').appendChild(DefaultRangasText);
+          let procentas = ((BendrasXP - 150) / (300 - 150)) * 1350;
+          let procentasString = procentas.toString() + 'px';
+          document.getElementById('termometras2').style.width = procentasString;
+        } else {
+          let DefaultLygis = 4;
+          let DefaultRangas = 'Profesionalas';
+          // let RangoTekstas = document.createElement('h2');
+          DefaultRangasText.innerHTML = DefaultRangas;
+          DefaultRangasText.id = 'XPskaicius';
+          // let LygioTekstas = document.createElement('h2');
+          DefaultLygisText.innerHTML = DefaultLygis;
+          DefaultLygisText.id = 'XPskaicius';
+          document.getElementById('bendrasXPtext1').appendChild(DefaultLygisText);
+          document.getElementById('bendrasXPtext2').appendChild(DefaultRangasText);
+          let procentas = 100;
+          document.getElementById('termometras2').style.width = '1350px';
+        }
+      });
+      pasirinkimas2.addEventListener("click", (event) => {
+        let dalykai = document.getElementById('learning');
+        let dalykas = document.createElement('div')
+        let dalykasXP = document.createElement('p');
+        let DalykoPavadinimas = document.createElement('h6');
+        DalykoPavadinimas.id = 'PlanoPavadinimas';
+        let pasirinkimas1 = document.createElement('button');
+        let pasirinkimas2 = document.createElement('button');
+        let pasirinkimas3 = document.createElement('button');
+        pasirinkimas1.innerHTML = 'Planuojama';
+        pasirinkimas2.innerHTML = 'Mokomasi';
+        pasirinkimas3.innerHTML = 'Atlikta';
+        pasirinkimas1.id = 'pasirinkimoMygtukasP';
+        pasirinkimas2.id = 'pasirinkimoMygtukasP';
+        pasirinkimas3.id = 'pasirinkimoMygtukasP';
+        dalykas.id = 'dalykas';
+        DalykoPavadinimas.innerHTML = igudis.Pavadinimas;
+        dalykasXP.innerHTML = 'XP: ' + igudis.XP;
+        dalykasXP.id = 'dalykasXP';
+        dalykai.appendChild(dalykas);
+        dalykas.appendChild(DalykoPavadinimas);
+        DalykoPavadinimas.appendChild(dalykasXP);
+        let Mygtukai = document.createElement('div');
+        dalykasXP.appendChild(Mygtukai)
+        Mygtukai.appendChild(pasirinkimas1);
+        Mygtukai.appendChild(pasirinkimas2);
+        Mygtukai.appendChild(pasirinkimas3);
+        pasiekimas.remove();
+        BendrasXP -= igudisXP;
+        let BendrasXPtext = document.getElementById('bendrasXPtext');
+        // let BXP = document.createElement('h2');
+        BXP.innerHTML = BendrasXP;
+        BXP.id = 'XPskaicius';
+        BendrasXPtext.appendChild(BXP);
+        if (BendrasXP < 50) {
+          let DefaultLygis = 1;
+          let DefaultRangas = 'Pradedantysis';
+          // let RangoTekstas = document.createElement('h2');
+          DefaultRangasText.innerHTML = DefaultRangas;
+          DefaultRangasText.id = 'XPskaicius';
+          // let LygioTekstas = document.createElement('h2');
+          DefaultLygisText.innerHTML = DefaultLygis;
+          DefaultLygisText.id = 'XPskaicius';
+          document.getElementById('bendrasXPtext1').appendChild(DefaultLygisText);
+          document.getElementById('bendrasXPtext2').appendChild(DefaultRangasText);
+          let procentas = (BendrasXP / 50) * 1350;
+          let procentasString = procentas.toString() + 'px';
+          document.getElementById('termometras2').style.width = procentasString;
+        } else if (BendrasXP >= 50 && BendrasXP < 150) {
+          let DefaultLygis = 2;
+          let DefaultRangas = 'Praktikantas';
+          // let RangoTekstas = document.createElement('h2');
+          DefaultRangasText.innerHTML = DefaultRangas;
+          DefaultRangasText.id = 'XPskaicius';
+          // let LygioTekstas = document.createElement('h2');
+          DefaultLygisText.innerHTML = DefaultLygis;
+          DefaultLygisText.id = 'XPskaicius';
+          document.getElementById('bendrasXPtext1').appendChild(DefaultLygisText);
+          document.getElementById('bendrasXPtext2').appendChild(DefaultRangasText);
+          let procentas = ((BendrasXP - 50) / (150 - 50)) * 1350;
+          let procentasString = procentas.toString() + 'px';
+          document.getElementById('termometras2').style.width = procentasString;
+        } else if (BendrasXP >= 150 && BendrasXP < 300) {
+          let DefaultLygis = 3;
+          let DefaultRangas = 'Specialistas';
+          // let RangoTekstas = document.createElement('h2');
+          DefaultRangasText.innerHTML = DefaultRangas;
+          DefaultRangasText.id = 'XPskaicius';
+          // let LygioTekstas = document.createElement('h2');
+          DefaultLygisText.innerHTML = DefaultLygis;
+          DefaultLygisText.id = 'XPskaicius';
+          document.getElementById('bendrasXPtext1').appendChild(DefaultLygisText);
+          document.getElementById('bendrasXPtext2').appendChild(DefaultRangasText);
+          let procentas = ((BendrasXP - 150) / (300 - 150)) * 1350;
+          let procentasString = procentas.toString() + 'px';
+          document.getElementById('termometras2').style.width = procentasString;
+        } else {
+          let DefaultLygis = 4;
+          let DefaultRangas = 'Profesionalas';
+          // let RangoTekstas = document.createElement('h2');
+          DefaultRangasText.innerHTML = DefaultRangas;
+          DefaultRangasText.id = 'XPskaicius';
+          // let LygioTekstas = document.createElement('h2');
+          DefaultLygisText.innerHTML = DefaultLygis;
+          DefaultLygisText.id = 'XPskaicius';
+          document.getElementById('bendrasXPtext1').appendChild(DefaultLygisText);
+          document.getElementById('bendrasXPtext2').appendChild(DefaultRangasText);
+          let procentas = 100;
+          document.getElementById('termometras2').style.width = '1350px';
+        }
+      });
+      pasirinkimas1.innerHTML = 'Planuojama';
+      pasirinkimas2.innerHTML = 'Mokomasi';
+      pasirinkimas3.innerHTML = 'Atlikta';
+      pasiekimas.id = 'pasiekimas';
+      PasiekimoPavadinimas.innerHTML = igudis.Pavadinimas;
+      pasiekimasXP.innerHTML = 'XP: ' + igudis.XP;
+	    pasiekimasXP.id = 'pasiekimasXP';
       pasiekimai.appendChild(pasiekimas);
+      pasiekimas.appendChild(PasiekimoPavadinimas);
+      PasiekimoPavadinimas.appendChild(pasiekimasXP);
+      let Mygtukai = document.createElement('div');
+      pasiekimasXP.appendChild(Mygtukai)
+      Mygtukai.appendChild(pasirinkimas1);
+      Mygtukai.appendChild(pasirinkimas2);
+      Mygtukai.appendChild(pasirinkimas3);
     }
   }
+  
 }
 
 PridetiIgudi()
@@ -161,18 +661,18 @@ function myFunction() {
   /**
    * Init typed.js
    */
-  const selectTyped = document.querySelector('.typed');
-  if (selectTyped) {
-    let typed_strings = selectTyped.getAttribute('data-typed-items');
-    typed_strings = typed_strings.split(',');
-    new Typed('.typed', {
-      strings: typed_strings,
-      loop: true,
-      typeSpeed: 100,
-      backSpeed: 50,
-      backDelay: 2000
-    });
-  }
+  // const selectTyped = document.querySelector('.typed');
+  // if (selectTyped) {
+  //   let typed_strings = selectTyped.getAttribute('data-typed-items');
+  //   typed_strings = typed_strings.split(',');
+  //   new Typed('.typed', {
+  //     strings: typed_strings,
+  //     loop: true,
+  //     typeSpeed: 100,
+  //     backSpeed: 50,
+  //     backDelay: 2000
+  //   });
+  // }
 
   /**
    * Initiate Pure Counter
